@@ -73,6 +73,27 @@
 }
 @media(max-width:390px){.pa-hero .pa-actions>a,.pa-box .pa-actions>.pa-primary{width:100%}}
 @media(prefers-reduced-motion:reduce){.pa-wrap *{scroll-behavior:auto}}
+
+.pa-sim-config{display:grid;gap:16px}
+.pa-sim-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pa-sim-form-grid label{display:grid;gap:5px;min-width:0;color:#322a23;font-weight:650}
+.pa-sim-form-grid :is(input,select){min-width:0;width:100%;padding:10px;border:1px solid #ac9f91;border-radius:10px;background:white;font:inherit;color:#2d241d}
+.pa-sim-types{border:1px solid #ded2c4;border-radius:12px;padding:12px 14px;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.pa-sim-types legend{font-weight:650}.pa-sim-types label{display:flex;align-items:flex-start;gap:8px}.pa-sim-types input{margin-top:.27em;accent-color:#624330}
+.pa-sim-config .pa-note{margin:0}.pa-sim-config .pa-actions{margin:0}
+.pa-sim-paper{max-width:880px;margin-inline:auto}.pa-sim-paper .pa-question{margin:16px 0;overflow-wrap:anywhere}
+.pa-sim-clockbar{position:sticky;top:0;z-index:3;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;border:1px solid #ded2c4;border-radius:12px;padding:14px 18px;background:#fff9f0}
+.pa-sim-clock{font-variant-numeric:tabular-nums;font-size:1.15rem;color:#3c2c21}.pa-sim-clock[data-low=true]{color:#9a211b}
+.pa-sim-numbering{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pa-sim-numbering button{min-width:44px;min-height:44px}
+.pa-sim-numbering button[aria-current=step]{background:#3e2d23;color:#fff}.pa-sim-numbering button[data-answered=true]:not([aria-current=step]){border-color:#4d7164;background:#e9f2ed;color:#214339}
+.pa-sim-choice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #ded2c4;border-radius:10px;min-height:44px;cursor:pointer}
+.pa-sim-choice:has(input:checked){border-color:#765039;background:#f5eee4}.pa-sim-choice input{margin-top:.25em;accent-color:#624330}
+.pa-sim-feedback{white-space:pre-wrap;overflow-wrap:anywhere}.pa-sim-result article{margin-top:14px;padding:16px;border:1px solid #ded2c4;border-radius:12px}
+.pa-sim-result article h3{font-size:1rem;margin:0 0 8px}.pa-sim-result article p{margin:8px 0}.pa-sim-result article label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pa-sim-result article select{font:inherit;padding:7px}
+body.pa-em-prova #header-container,body.pa-em-prova .pa-wrap>.pa-hero,body.pa-em-prova .pa-wrap>.pa-tabs,body.pa-em-prova .pa-wrap>.pa-painel:not(#painel-provas),body.pa-em-prova #sessao{display:none!important}
+body.pa-em-prova #painel-provas{display:block!important}
+body.pa-em-prova .pa-wrap{padding-top:18px}
+@media(max-width:600px){.pa-sim-form-grid,.pa-sim-types{grid-template-columns:1fr}.pa-sim-clockbar{padding:10px 12px}.pa-sim-paper :is(.pa-question,.pa-box){padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -96,7 +117,7 @@
 <button type="button" class="pa-tab" data-tab="lei" id="aba-lei">Lei Seca</button>
 <button type="button" class="pa-tab" data-tab="conteudos" id="aba-conteudos">Conteúdos</button>
 <button type="button" class="pa-tab" data-tab="erros" id="aba-erros">Caderno de Erros</button>
-<button type="button" class="pa-tab" data-tab="provas" id="aba-provas">Provas & Concursos</button>
+<button type="button" class="pa-tab" data-tab="provas" id="aba-provas">Simulado</button>
 <button type="button" class="pa-tab" data-tab="desempenho" id="aba-desempenho">Desempenho</button>
 </nav>
 
@@ -175,13 +196,35 @@
 </section>
 
 <section id="painel-provas" class="pa-painel" role="tabpanel" aria-labelledby="aba-provas">
-<div class="pa-box"><h2>Provas & Concursos</h2><p>Área preparada para provas reais da OAB, Magistratura, Ministério Público, Defensoria e demais carreiras jurídicas.</p>
-<div class="pa-empty"><strong>Banco oficial em preparação.</strong><br>Questões reais só serão incluídas com procedência identificada — órgão, banca, ano, número, gabarito oficial, situação e fonte. A estrutura já está pronta para recebê-las sem misturar questões autorais com questões de prova.</div>
-<h3 style="margin-top:22px">Modos previstos</h3><div class="pa-lista">
-<div class="pa-item"><div><strong>Prova real</strong><br><small>Reprodução estruturada de uma prova histórica.</small></div><span class="pa-badge">estrutura pronta</span></div>
-<div class="pa-item"><div><strong>Simulado personalizado</strong><br><small>Filtros por carreira, banca, matérias e quantidade.</small></div><span class="pa-badge">estrutura pronta</span></div>
-<div class="pa-item"><div><strong>Diagnóstico</strong><br><small>Distingue desempenho em conteúdo já estudado e ainda não estudado.</small></div><span class="pa-badge">estrutura pronta</span></div>
-</div></div>
+<div id="pa-sim-setup" class="pa-box">
+<h2>Simulado personalizado</h2>
+<p class="pa-note">Faça uma prova sem pistas: o gabarito só aparece depois que você entrega ou quando o tempo acaba. O banco reúne questões autorais e exercícios de lei seca, não provas oficiais.</p>
+<form class="pa-sim-config" id="pa-sim-form">
+<div class="pa-sim-form-grid">
+<label>Matéria<select id="pa-sim-disciplina"></select></label>
+<label>Assunto<select id="pa-sim-assunto"></select></label>
+<label>Dificuldade<select id="pa-sim-dificuldade">
+<option value="">Todas as dificuldades</option><option value="1">Básica</option><option value="2">Intermediária</option><option value="3">Difícil</option><option value="4">Avançada</option>
+</select></label>
+<label>Origem<select id="pa-sim-origem">
+<option value="">Todas as origens</option><option value="autoral">Questões autorais</option><option value="lei_seca">Lei seca</option>
+</select></label>
+<label>Quantidade de questões<input id="pa-sim-qtd" inputmode="numeric" type="number" min="1" max="500" value="10" required></label>
+<label>Duração em minutos<input id="pa-sim-duracao" inputmode="numeric" type="number" min="1" max="360" value="30" required></label>
+</div>
+<fieldset class="pa-sim-types" id="pa-sim-tipos"><legend>Formatos das questões</legend></fieldset>
+<p id="pa-sim-disponiveis" class="pa-note" role="status"></p>
+<p class="pa-note">A prova e as respostas ficam neste navegador. O relógio continua correndo se você sair ou recarregar.</p>
+<div class="pa-actions"><button class="pa-primary" type="submit" id="pa-sim-iniciar">Iniciar simulado</button></div>
+</form></div>
+<div id="pa-sim-prova" class="pa-sim-paper" hidden>
+<div class="pa-sim-clockbar"><strong>Simulado em andamento</strong><span id="pa-sim-andamento" class="pa-note"></span><strong id="pa-sim-relogio" class="pa-sim-clock" role="timer" aria-live="off"></strong></div>
+<div id="pa-sim-questao"></div>
+<nav id="pa-sim-numeros" class="pa-sim-numbering" aria-label="Navegação por questões"></nav>
+<div class="pa-actions"><button type="button" class="pa-secondary" id="pa-sim-anterior">Anterior</button><button type="button" class="pa-primary" id="pa-sim-proxima">Próxima</button><button type="button" class="pa-secondary" id="pa-sim-entregar">Entregar prova</button></div>
+<div id="pa-sim-confirmar" class="pa-box" hidden><p id="pa-sim-conf-texto"></p><div class="pa-actions"><button type="button" class="pa-primary" id="pa-sim-conf-sim">Confirmar entrega</button><button type="button" class="pa-secondary" id="pa-sim-conf-nao">Continuar prova</button></div></div>
+</div>
+<div id="pa-sim-resultado" class="pa-sim-result" hidden></div>
 </section>
 
 <section id="painel-desempenho" class="pa-painel" role="tabpanel" aria-labelledby="aba-desempenho">
@@ -198,6 +241,335 @@
 <script src="/pratica/data.js"></script>
 <script src="/pratica/lei-seca.js"></script>
 <script src="/pratica/app.js"></script>
+<script>
+(() => {
+  "use strict";
+  const db = window.PA_DATA;
+  const law = window.PA_LEI_SECA || {};
+  if (!db) return;
+  const by = id => document.getElementById("pa-sim-" + id);
+  const stage = Object.fromEntries(["setup","prova","resultado"].map(id => [id, by(id)]));
+  const dia = by("disciplina"), topic = by("assunto"), difficulty = by("dificuldade"), origin = by("origem");
+  const qty = by("qtd"), time = by("duracao"), status = by("disponiveis");
+  const key = "notas-direito-simulado-v1";
+  const names = {multiple_choice:"Múltipla escolha",case_multiple_choice:"Caso concreto objetivo",assertion_reason:"Asserção e razão",true_false:"Verdadeiro ou falso",fill_blank:"Lacuna",error_spotting:"Identifique o erro",short_answer:"Dissertativa"};
+  const node = new Map(db.nodes.map(n => [n.id,n]));
+  const official = new Map((law.sources || []).map(s => [s.id,s]));
+  const bank = new Map();
+  for (const q of [...db.questions,...(law.questions || [])]) {
+    if (!node.has(q.primaryNode) || !Object.hasOwn(names, q.type)) continue;
+    if (q.type === "short_answer" && !q.modelAnswer) continue;
+    if (q.type === "fill_blank" && !q.acceptedAnswers?.length) continue;
+    if (!["short_answer","fill_blank"].includes(q.type) && (!Number.isInteger(q.answer) || !q.options?.[q.answer])) continue;
+    bank.set(q.id,q);
+  }
+  const full = [...bank.values()];
+  const get = id => bank.get(id);
+  const model = q => q.type === "short_answer";
+  const el = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const cmp = (a,b) => a.localeCompare(b,"pt-BR");
+  const option = (value, label) => { const o = el("option",label); o.value = value; return o; };
+  const add = (host,...els) => host.append(...els);
+  const number = x => Number.isInteger(x) && x >= 0;
+  const normalize = s => String(s ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?'"()]/g,"").replace(/\s+/g," ");
+  const curr = () => get(exam.ids[exam.index]);
+  const readable = q => {
+    const a = exam.answers[q.id];
+    return typeof a === "number" ? q.options[a] : typeof a === "string" ? a : "";
+  };
+  const answered = q => Boolean(String(readable(q) ?? "").trim());
+  const totalAnswered = () => exam.ids.filter(id => answered(get(id))).length;
+  const choice = q => !["short_answer","fill_blank"].includes(q.type);
+  const num = x => x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  let exam, interval;
+  const load = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(key) || "null");
+      if (!s || s.v !== 1 || !Array.isArray(s.ids) || !s.ids.length || s.ids.length > 500 ||
+        new Set(s.ids).size !== s.ids.length || !s.ids.every(id => typeof id === "string" && bank.has(id)) ||
+        !Number.isFinite(s.start) || !Number.isFinite(s.end) || s.end <= s.start || s.end-s.start > 21600000 ||
+        !(s.finished == null || Number.isFinite(s.finished)) || !number(s.index) || s.index >= s.ids.length) return null;
+      const answers = Object.create(null), grades = Object.create(null);
+      for (const id of s.ids) {
+        const q = get(id), a = s.answers?.[id], g = s.grades?.[id];
+        if (choice(q)) { if (number(a) && a < q.options.length) answers[id]=a; }
+        else if (typeof a === "string") answers[id]=a.slice(0, model(q)?12000:400);
+        if (s.finished != null && model(q) && number(g) && g <= 10) grades[id]=g;
+      }
+      return {v:1,ids:s.ids,index:s.index,start:s.start,end:s.end,finished:s.finished??null,reason:s.reason==="tempo"?"tempo":"entrega",answers,grades};
+    } catch { return null; }
+  };
+  const save = () => {
+    try { localStorage.setItem(key,JSON.stringify(exam)); return true; }
+    catch { return false; }
+  };
+  const wipe = () => {
+    try { localStorage.removeItem(key); }
+    catch {}
+  };
+  const types = el("div");
+  types.style.display = "contents";
+  add(by("tipos"),types);
+  for (const [id, label] of Object.entries(names)) {
+    if (!full.some(q => q.type === id)) continue;
+    const wrap = el("label"), i = el("input");
+    i.type="checkbox"; i.value=id; i.checked=true;
+    add(wrap,i,el("span",label)); add(types,wrap);
+  }
+  for (const value of [...new Set(full.map(q=>node.get(q.primaryNode).disciplina))].sort(cmp)) add(dia,option(value,value));
+  dia.prepend(option("","Todas as matérias"));
+  const setTopics = () => {
+    const prev = topic.value;
+    const rows = full.map(q => node.get(q.primaryNode)).filter(n => !dia.value || n.disciplina===dia.value);
+    topic.replaceChildren(option("","Todos os assuntos"),...([...new Set(rows.map(n => n.tema))].sort(cmp).map(t => option(t,t))));
+    if ([...topic.options].some(o => o.value===prev)) topic.value=prev;
+  };
+  const filter = () => {
+    const selected = new Set([...types.querySelectorAll("input:checked")].map(i => i.value));
+    return full.filter(q => {
+      const n=node.get(q.primaryNode);
+      return (!dia.value || n.disciplina===dia.value) && (!topic.value || n.tema===topic.value) &&
+        (!difficulty.value || q.difficulty===Number(difficulty.value)) &&
+        (!origin.value || q.origin===origin.value) && selected.has(q.type);
+    });
+  };
+  const refresh = ({adapt=false}={}) => {
+    const count=filter().length, limit=Math.min(500,count);
+    if (adapt && Number(qty.value)>limit && limit>0) qty.value=limit;
+    qty.max=Math.max(1,limit);
+    const valid = count>0 && number(Number(qty.value)) && Number(qty.value)>0 && Number(qty.value)<=limit;
+    qty.setCustomValidity(valid || count===0 ? "" : "Escolha uma quantidade entre 1 e " + limit + ".");
+    by("iniciar").disabled = !valid;
+    status.textContent = count===0 ? "Nenhuma questão para esses filtros. Escolha outros critérios." :
+      (count===1 ? "1 questão disponível." : count + " questões disponíveis.") + (!valid ? " Ajuste a quantidade escolhida." : "");
+  };
+  dia.addEventListener("change",() => { setTopics(); refresh({adapt:true}); });
+  for (const f of [topic,difficulty,origin,types]) f.addEventListener("change",() => refresh({adapt:true}));
+  qty.addEventListener("input",() => refresh());
+  const state = (to) => {
+    for (const [k,e] of Object.entries(stage)) e.hidden = k !== to;
+    document.body.classList.toggle("pa-em-prova",to==="prova");
+  };
+  function focus(e) { if (!e) return; e.tabIndex=-1; e.focus({preventScroll:true}); }
+  function afterNavigation() {
+    const head=by("questao").querySelector("h2");
+    if (head) {
+      head.scrollIntoView({behavior:"instant",block:"nearest"});
+      focus(head);
+    }
+  }
+  function tick() {
+    if (!exam || exam.finished!=null) return false;
+    const remaining=Math.max(0,Math.ceil((exam.end-Date.now())/1000));
+    const hh=Math.floor(remaining/3600), mm=Math.floor(remaining%3600/60), ss=remaining%60;
+    const fmt=n=>String(n).padStart(2,"0");
+    by("relogio").textContent=(hh?fmt(hh)+":":"")+fmt(mm)+":"+fmt(ss);
+    by("relogio").setAttribute("aria-label","Tempo restante: "+(hh?hh+" horas, ":"")+mm+" minutos e "+ss+" segundos");
+    by("relogio").dataset.low=String(remaining<=60);
+    if (remaining===0) { finish("tempo"); return false; }
+    return true;
+  }
+  function progress() {
+    const all=exam.ids.length, count=totalAnswered();
+    by("andamento").textContent=count+" de "+all+" respondidas";
+    for (const b of by("numeros").children) {
+      const i=Number(b.dataset.i), done=answered(get(exam.ids[i]));
+      b.dataset.answered=String(done);
+      b.setAttribute("aria-label","Questão "+(i+1)+(done?", respondida":", em branco"));
+    }
+    by("entregar").textContent="Entregar prova";
+  }
+  function answer(value) {
+    if (!tick()) return;
+    exam.answers[curr().id]=value;
+    save();
+    progress();
+  }
+  function change(i) {
+    if (!tick() || i<0 || i>=exam.ids.length) return;
+    exam.index=i; save(); renderQuestion(true);
+  }
+  function renderQuestion(moveFocus=false) {
+    if (!tick()) return;
+    by("confirmar").hidden=true;
+    const q=curr(), p=el("section",null,"pa-question");
+    add(p,el("p","Questão "+(exam.index+1)+" de "+exam.ids.length,"pa-question-count"));
+    add(p,el("p",node.get(q.primaryNode).disciplina+" · "+names[q.type],"pa-note"));
+    add(p,el("h2",q.prompt,"pa-sim-feedback"));
+    if (choice(q)) {
+      const opts=el("div",null,"pa-options"); opts.setAttribute("role","radiogroup"); opts.setAttribute("aria-label","Alternativas");
+      q.options.forEach((txt,i) => {
+        const l=el("label",null,"pa-sim-choice"), input=el("input");
+        input.type="radio"; input.name="pa-sim-item"; input.value=i;
+        input.checked=exam.answers[q.id]===i;
+        input.addEventListener("change",() => answer(i));
+        add(l,input,el("span",String.fromCharCode(65+i)+") "+txt,"pa-sim-feedback")); add(opts,l);
+      });
+      const clear=el("button","Limpar resposta","pa-secondary");
+      clear.type="button";
+      clear.addEventListener("click",() => {
+        if (!tick()) return;
+        delete exam.answers[q.id]; save(); renderQuestion(false);
+        by("questao").querySelector("input")?.focus();
+      });
+      add(p,opts,clear);
+    } else {
+      const l=el("label","Sua resposta"), edit=el(model(q)?"textarea":"input");
+      edit.id="pa-sim-resposta";
+      l.htmlFor=edit.id;
+      edit.maxLength=model(q)?12000:400;
+      if (model(q)) { edit.rows=7; add(p,l); const wrap=el("div",null,"pa-short"); add(wrap,edit); add(p,wrap); }
+      else { edit.type="text"; edit.className="pa-text-input"; edit.autocomplete="off"; add(p,l,edit); }
+      edit.value=exam.answers[q.id] || "";
+      edit.addEventListener("input",() => answer(edit.value));
+    }
+    by("questao").replaceChildren(p);
+    by("numeros").replaceChildren(...exam.ids.map((id,i) => {
+      const b=el("button",String(i+1),"pa-secondary");
+      b.type="button"; b.dataset.i=i;
+      if (i===exam.index) b.setAttribute("aria-current","step");
+      b.addEventListener("click",()=>change(i)); return b;
+    }));
+    by("anterior").disabled=exam.index===0;
+    by("proxima").disabled=exam.index===exam.ids.length-1;
+    progress();
+    if (moveFocus) afterNavigation();
+  }
+  function run(resume) {
+    document.getElementById("aba-provas").click();
+    state("prova");
+    if (!tick()) return;
+    renderQuestion(!resume);
+    clearInterval(interval); interval=setInterval(tick,1000);
+  }
+  function start(e) {
+    e.preventDefault();
+    const list=filter(), n=Number(qty.value), minutes=Number(time.value);
+    if (!number(n) || n<1 || n>Math.min(list.length,500) || !number(minutes) || minutes<1 || minutes>360) return;
+    for (let i=list.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; }
+    const begin=Date.now();
+    exam={v:1,ids:list.slice(0,n).map(q=>q.id),index:0,start:begin,end:begin+minutes*60000,finished:null,reason:"entrega",answers:Object.create(null),grades:Object.create(null)};
+    if (!save()) {
+      status.textContent="Este navegador não permitiu salvar a prova. Libere o armazenamento local antes de começar.";
+      return;
+    }
+    run(false);
+  }
+  const objectiveCorrect=q => answered(q) && (q.type==="fill_blank" ?
+      q.acceptedAnswers.some(a=>normalize(a)===normalize(readable(q))) : exam.answers[q.id]===q.answer);
+  function finish(reason) {
+    if (!exam || exam.finished!=null) return;
+    if (Date.now()>=exam.end) reason="tempo";
+    exam.finished=Math.min(Date.now(),exam.end); exam.reason=reason;
+    clearInterval(interval); save(); renderResults(true);
+  }
+  function focusResult() {
+    const heading=stage.resultado.querySelector("h2"); focus(heading);
+    heading?.scrollIntoView({behavior:"instant",block:"nearest"});
+  }
+  function renderResults(move) {
+    state("resultado");
+    const rows=exam.ids.map(get), ess=rows.filter(model), obj=rows.filter(q=>!model(q));
+    const hits=obj.filter(objectiveCorrect).length, blank=rows.length-totalAnswered();
+    const graded=ess.every(q=>!answered(q)||number(exam.grades[q.id]));
+    const essayScore=graded?ess.reduce((acc,q)=>acc+(exam.grades[q.id]||0),0):null;
+    const header=el("div",null,"pa-box");
+    add(header,el("h2","Resultado do simulado"));
+    add(header,el("p",(exam.reason==="tempo"?"Tempo esgotado. A prova foi entregue automaticamente.":"Prova entregue.")+" "+blank+(blank===1?" questão em branco.":" questões em branco.")));
+    const scores=el("div"); scores.id="pa-sim-notas"; scores.setAttribute("role","status");
+    function updateScores() {
+      const done=ess.every(q=>!answered(q)||number(exam.grades[q.id]));
+      const points=ess.reduce((acc,q)=>acc+(exam.grades[q.id]||0),0);
+      scores.replaceChildren();
+      add(scores,el("p",obj.length?"Objetivas (correção automática): "+hits+"/"+obj.length+" · nota "+num(10*hits/obj.length)+"/10.":"Sem questões objetivas."));
+      if (ess.length) add(scores,el("p",done?"Dissertativas (autoavaliação): "+num(points/ess.length)+"/10.":"Dissertativas: compare com o espelho e atribua sua nota. Respostas em branco valem zero."));
+      add(scores,el("p",done?"Nota geral: "+num((10*hits+points)/rows.length)+"/10. Cada questão tem o mesmo peso.":"Nota geral pendente até a autoavaliação das dissertativas respondidas."));
+    }
+    updateScores(); add(header,scores);
+    const reset=el("button","Configurar novo simulado","pa-primary"); reset.type="button";
+    reset.addEventListener("click",()=>{ exam=null; wipe(); state("setup"); refresh({adapt:true}); focus(dia); });
+    add(header,reset);
+    const g=el("div",null,"pa-box");
+    add(g,el("h2","Gabarito comentado"));
+    for (const [i,q] of rows.entries()) {
+      const card=el("article");
+      add(card,el("h3","Questão "+(i+1)+" · "+names[q.type]),el("p",q.prompt,"pa-sim-feedback"));
+      add(card,el("p","Sua resposta: "+(answered(q)?readable(q):"Em branco."),"pa-sim-feedback"));
+      if (model(q)) {
+        add(card,el("p","Espelho: "+q.modelAnswer,"pa-sim-feedback"));
+        if (Array.isArray(q.criteria) && q.criteria.some(x=>typeof x==="string" && x.trim())) {
+          const ul=el("ul"); for (const crit of q.criteria) if (typeof crit==="string") add(ul,el("li",crit));
+          add(card,el("p","Critérios de correção:"),ul);
+        }
+        if (q.explanation) add(card,el("p",q.explanation,"pa-sim-feedback"));
+        if (answered(q)) {
+          add(card,el("p","Use o espelho e os critérios: 0 significa que os pontos centrais não foram atendidos; 5, que foram atendidos em parte; 10, que foram atendidos integralmente.","pa-note"));
+          const grade=el("select"), label=el("label","Sua autoavaliação (0 a 10)");
+          add(grade,option("","Sem nota"),...[...Array(11).keys()].map(n=>option(String(n),String(n))));
+          grade.value=number(exam.grades[q.id])?String(exam.grades[q.id]):"";
+          grade.addEventListener("change",() => {
+            if (grade.value==="") delete exam.grades[q.id]; else exam.grades[q.id]=Number(grade.value);
+            save(); updateScores();
+          });
+          add(label,grade); add(card,label);
+        } else add(card,el("p","Nota da resposta em branco: 0/10."));
+      } else {
+        const correct=objectiveCorrect(q), right=q.type==="fill_blank"?(q.displayAnswer||q.acceptedAnswers[0]):q.options[q.answer];
+        add(card,el("p",!answered(q)?"Em branco · Gabarito: "+right:(correct?"Correta · Gabarito: ":"Incorreta · Gabarito: ")+right,"pa-sim-feedback"));
+        if (q.explanation) add(card,el("p",q.explanation,"pa-sim-feedback"));
+      }
+      const source=official.get(q.sourceId);
+      if (source?.url && /^https:\/\//.test(source.url)) {
+        const a=el("a",q.lawRef?"Consultar fonte: "+q.lawRef:"Consultar fonte oficial");
+        a.href=source.url; a.target="_blank"; a.rel="noopener noreferrer"; add(card,a);
+      }
+      add(g,card);
+    }
+    stage.resultado.replaceChildren(header,g);
+    if (move) focusResult();
+  }
+  by("form").addEventListener("submit",start);
+  by("anterior").addEventListener("click",()=>change(exam.index-1));
+  by("proxima").addEventListener("click",()=>change(exam.index+1));
+  by("entregar").addEventListener("click",() => {
+    if (!tick()) return;
+    const n=exam.ids.length-totalAnswered();
+    by("conf-texto").textContent=n ? "Há "+n+(n===1?" questão em branco. ":" questões em branco. ")+"Quer entregar assim?" : "Entregar agora? As respostas não poderão ser alteradas.";
+    by("confirmar").hidden=false; by("conf-nao").focus();
+  });
+  by("conf-nao").addEventListener("click",()=>{by("confirmar").hidden=true;by("entregar").focus();});
+  by("conf-sim").addEventListener("click",()=>finish("entrega"));
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden && exam && exam.finished==null) tick(); });
+  window.addEventListener("pageshow",()=>{ if (exam && exam.finished==null) tick(); });
+  window.addEventListener("storage",e=>{
+    if(e.key!==key) return;
+    const latest=load();
+    if (!latest) { if(exam) {exam=null;clearInterval(interval);state("setup");refresh({adapt:true});} return; }
+    if (!exam || latest.finished!==exam.finished) {
+      exam=latest;
+      if(exam.finished!=null) { clearInterval(interval); renderResults(false); } else run(true);
+      return;
+    }
+    if(exam.finished!=null) {exam.grades=latest.grades;renderResults(false);return;}
+    const focused=by("questao").contains(document.activeElement);
+    const activeId=curr().id, old=exam.answers[activeId];
+    exam.answers=latest.answers;
+    if(focused && old!==undefined) exam.answers[activeId]=old;
+    if(!focused && old!==exam.answers[activeId]) renderQuestion();
+    else progress();
+  });
+  setTopics(); refresh({adapt:true});
+  exam=load();
+  if (exam?.finished!=null) renderResults(false);
+  else if (exam) run(true);
+  else if(location.hash==="#simulado") document.getElementById("aba-provas").click();
+})();
+</script>
 <script>
 (() => {
   const tabs = document.querySelector(".pa-tabs");
