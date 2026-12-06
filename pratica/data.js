@@ -114,6 +114,30 @@ window.PA_DATA = {
       "disciplina": "Direito Penal",
       "tema": "Dosimetria e vida pregressa",
       "titulo": "Maus antecedentes"
+    },
+    {
+      "id": "IED-NORMA-ESTRUTURA",
+      "disciplina": "Introdução ao Estudo do Direito",
+      "tema": "Normas de conduta e de estrutura",
+      "titulo": "Norma de estrutura e art. 59 da CF"
+    },
+    {
+      "id": "IED-DOGMATICA",
+      "disciplina": "Introdução ao Estudo do Direito",
+      "tema": "Funções da dogmática jurídica",
+      "titulo": "Sistematização, interpretação e decisão"
+    },
+    {
+      "id": "CONST-PROCESSO-LEG",
+      "disciplina": "Direito Constitucional",
+      "tema": "Processo legislativo",
+      "titulo": "Espécies normativas do art. 59 da CF"
+    },
+    {
+      "id": "CONST-FORMA-SISTEMA",
+      "disciplina": "Direito Constitucional",
+      "tema": "Forma e sistema de governo",
+      "titulo": "República, monarquia, presidencialismo e parlamentarismo"
     }
   ],
   "contents": [
@@ -207,6 +231,34 @@ window.PA_DATA = {
       "nodes": [
         "PEN-REINCIDENCIA",
         "PEN-MAUS-ANT"
+      ]
+    },
+    {
+      "id": "REV-NORMAS-ART59",
+      "titulo": "Revisão: espécies normativas e normas de estrutura",
+      "url": "https://www4.planalto.gov.br/legislacao/legis-federal/constituicao",
+      "status": "published",
+      "nodes": [
+        "IED-NORMA-ESTRUTURA",
+        "CONST-PROCESSO-LEG"
+      ]
+    },
+    {
+      "id": "REV-DOGMATICA",
+      "titulo": "Revisão: funções da dogmática jurídica",
+      "url": "https://www.grupogen.com.br/livro-introducao-ao-estudo-do-direito-tecnica-decisao-dominacao-13-edicao-2025-tercio-sampaio-ferraz-jr-editora-atlas-9786559777488",
+      "status": "published",
+      "nodes": [
+        "IED-DOGMATICA"
+      ]
+    },
+    {
+      "id": "REV-FORMA-SISTEMA",
+      "titulo": "Revisão: forma e sistema de governo",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1993/lei-8624-4-fevereiro-1993-363195-norma-pl.html",
+      "status": "published",
+      "nodes": [
+        "CONST-FORMA-SISTEMA"
       ]
     }
   ],
@@ -1703,6 +1755,83 @@ window.PA_DATA = {
       "modelAnswer": "Porque suas garantias refletem experiências históricas de abuso estatal, mas não se limitam a registrar o passado: estruturam limites jurídicos permanentes ao exercício do poder e instrumentos destinados a impedir novas violações.",
       "explanation": "O conteúdo publicado apresenta o art. 5º como trincheira normativa de proteção da dignidade e limitação do poder, com dimensão histórica e prospectiva.",
       "contentId": "TXT-DH-ART5"
+    },
+    {
+      "id": "Q-REV-ART59-001",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-PROCESSO-LEG",
+      "difficulty": 2,
+      "lawRef": "CF, art. 59",
+      "sourceId": "CF88",
+      "prompt": "Uma estudante elaborou quatro listas de atos. Em qual delas todos os itens estão expressamente enumerados no art. 59 da Constituição Federal?",
+      "options": [
+        "Lei complementar, portaria ministerial e resolução",
+        "Lei ordinária, súmula vinculante e lei delegada",
+        "Emenda à Constituição, medida provisória e decreto legislativo",
+        "Lei delegada, decreto autônomo e resolução"
+      ],
+      "answer": 2,
+      "explanation": "O art. 59 enumera emendas à Constituição, leis complementares, leis ordinárias, leis delegadas, medidas provisórias, decretos legislativos e resoluções. Portaria ministerial, súmula vinculante e decreto autônomo não constam desse rol.",
+      "contentId": "REV-NORMAS-ART59"
+    },
+    {
+      "id": "Q-REV-ART59-002",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "IED-NORMA-ESTRUTURA",
+      "difficulty": 3,
+      "lawRef": "CF, art. 59",
+      "sourceId": "CF88",
+      "prompt": "O art. 59 da Constituição enumera atos que o processo legislativo compreende. Pela sua função, o próprio dispositivo é norma de conduta ou norma de estrutura? Justifique e indique dois atos do seu rol.",
+      "modelAnswer": "É uma norma de estrutura: regula a produção jurídica ao definir os atos cuja elaboração é compreendida pelo processo legislativo, em vez de prescrever diretamente uma conduta aos particulares. Dois exemplos são lei complementar e medida provisória.",
+      "explanation": "O comando tem duas partes: classificar o próprio dispositivo e depois exemplificar atos enumerados por ele. Apenas listar atos não responde à primeira parte.",
+      "contentId": "REV-NORMAS-ART59"
+    },
+    {
+      "id": "Q-REV-DOG-001",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 2,
+      "prompt": "Ao escrever um parecer, a jurista (1) ordena as normas aplicáveis e relaciona regra geral e exceção, (2) esclarece o alcance de uma expressão legal e (3) usa essas premissas para propor uma solução ao caso. Quais funções da dogmática correspondem às três etapas?",
+      "options": [
+        "Sistematizadora, interpretativa e prático-decisória",
+        "Interpretativa, prático-decisória e sistematizadora",
+        "Prático-decisória, sistematizadora e interpretativa",
+        "Sistematizadora, prático-decisória e interpretativa"
+      ],
+      "answer": 0,
+      "explanation": "Organizar as normas é sistematizar; esclarecer o alcance de um texto é interpretar; fundamentar uma solução para o caso é orientar a decisão.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-REV-DOG-002",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 3,
+      "prompt": "Uma colega afirma que a dogmática jurídica serve apenas para repetir o texto das leis. Responda em até cinco linhas: identifique três funções da dogmática e diga o que cada uma faz.",
+      "modelAnswer": "A função sistematizadora organiza as normas e explica como elas se relacionam. A função interpretativa esclarece o sentido e o alcance dos textos jurídicos. A função prático-decisória fornece critérios para justificar uma solução jurídica em casos concretos.",
+      "explanation": "Para responder por completo, mencione as três funções e explique cada uma com uma ação: organizar, interpretar e orientar a decisão. Só citar os nomes deixa a resposta incompleta.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-REV-GOV-001",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-FORMA-SISTEMA",
+      "difficulty": 2,
+      "prompt": "Em um país fictício, a Coroa é hereditária e o gabinete, chefiado por um primeiro-ministro, precisa conservar a confiança da maioria parlamentar. Qual é, nessa ordem, a forma e o sistema de governo?",
+      "options": [
+        "Parlamentarismo e monarquia",
+        "República e parlamentarismo",
+        "Monarquia e presidencialismo",
+        "Monarquia e parlamentarismo"
+      ],
+      "answer": 3,
+      "explanation": "A Coroa hereditária indica monarquia, a forma de governo. A dependência política do gabinete em relação ao Parlamento indica parlamentarismo, o sistema de governo.",
+      "contentId": "REV-FORMA-SISTEMA"
     }
   ]
 };
