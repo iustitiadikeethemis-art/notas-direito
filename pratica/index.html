@@ -323,6 +323,7 @@ body.pa-em-prova .pa-wrap{padding-top:18px}
   }
   for (const value of [...new Set(full.map(q=>node.get(q.primaryNode).disciplina))].sort(cmp)) add(dia,option(value,value));
   dia.prepend(option("","Todas as matérias"));
+  dia.value="";
   const setTopics = () => {
     const prev = topic.value;
     const rows = full.map(q => node.get(q.primaryNode)).filter(n => !dia.value || n.disciplina===dia.value);
@@ -476,8 +477,6 @@ body.pa-em-prova .pa-wrap{padding-top:18px}
     state("resultado");
     const rows=exam.ids.map(get), ess=rows.filter(model), obj=rows.filter(q=>!model(q));
     const hits=obj.filter(objectiveCorrect).length, blank=rows.length-totalAnswered();
-    const graded=ess.every(q=>!answered(q)||number(exam.grades[q.id]));
-    const essayScore=graded?ess.reduce((acc,q)=>acc+(exam.grades[q.id]||0),0):null;
     const header=el("div",null,"pa-box");
     add(header,el("h2","Resultado do simulado"));
     add(header,el("p",(exam.reason==="tempo"?"Tempo esgotado. A prova foi entregue automaticamente.":"Prova entregue.")+" "+blank+(blank===1?" questão em branco.":" questões em branco.")));
