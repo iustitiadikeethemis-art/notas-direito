@@ -1942,6 +1942,7 @@ window.PA_DATA = {
         "I e II são verdadeiras, e II justifica I.",
         "I e II são verdadeiras, mas II não justifica I.",
         "I é verdadeira, e II é falsa.",
+        "I é falsa, e II é verdadeira.",
         "I e II são falsas."
       ],
       "answer": 2,
@@ -2072,6 +2073,7 @@ window.PA_DATA = {
         "I e II são verdadeiras, e II justifica I.",
         "I e II são verdadeiras, mas II não justifica I.",
         "I é verdadeira, e II é falsa.",
+        "I é falsa, e II é verdadeira.",
         "I e II são falsas."
       ],
       "answer": 1,
@@ -2200,6 +2202,7 @@ window.PA_DATA = {
         "I e II são verdadeiras, e II justifica I.",
         "I e II são verdadeiras, mas II não justifica I.",
         "I é verdadeira, e II é falsa.",
+        "I é falsa, e II é verdadeira.",
         "I e II são falsas."
       ],
       "answer": 0,
@@ -2321,7 +2324,8 @@ window.PA_DATA = {
         "I e II são verdadeiras, e II justifica I.",
         "I e II são verdadeiras, mas II não justifica I.",
         "I é verdadeira, e II é falsa.",
-        "I é falsa, e II é verdadeira."
+        "I é falsa, e II é verdadeira.",
+        "I e II são falsas."
       ],
       "answer": 3,
       "explanation": "I é falsa porque a interpretação opera sobre normas existentes, independentemente de se constatar lacuna. II descreve corretamente a função interpretativa; suprir uma lacuna é questão de integração.",
