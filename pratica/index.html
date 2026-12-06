@@ -89,7 +89,13 @@
 .pa-sim-choice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #ded2c4;border-radius:10px;min-height:44px;cursor:pointer}
 .pa-sim-choice:has(input:checked){border-color:#765039;background:#f5eee4}.pa-sim-choice input{margin-top:.25em;accent-color:#624330}
 .pa-sim-feedback{white-space:pre-wrap;overflow-wrap:anywhere}.pa-sim-result article{margin-top:14px;padding:16px;border:1px solid #ded2c4;border-radius:12px}
-.pa-sim-result article h3{font-size:1rem;margin:0 0 8px}.pa-sim-result article p{margin:8px 0}.pa-sim-result article label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pa-sim-result article select{font:inherit;padding:7px}
+.pa-sim-result article h3{font-size:1rem;margin:0}
+.pa-sim-review-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px}
+.pa-sim-verdict{display:inline-flex;gap:5px;align-items:center;padding:2px 8px;border:1px solid currentColor;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.45}
+.pa-sim-verdict span{font-size:1rem;line-height:1}
+.pa-sim-verdict.is-right{color:#21563b;background:#e8f4ec}
+.pa-sim-verdict.is-wrong{color:#8b2828;background:#faecea}
+.pa-sim-verdict.is-neutral{color:#5e5345;background:#f3eee6}.pa-sim-result article p{margin:8px 0}.pa-sim-result article label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pa-sim-result article select{font:inherit;padding:7px}
 body.pa-em-prova #header-container,body.pa-em-prova .pa-wrap>.pa-hero,body.pa-em-prova .pa-wrap>.pa-tabs,body.pa-em-prova .pa-wrap>.pa-painel:not(#painel-provas),body.pa-em-prova #sessao{display:none!important}
 body.pa-em-prova #painel-provas{display:block!important}
 body.pa-em-prova .pa-wrap{padding-top:18px}
@@ -497,9 +503,17 @@ body.pa-em-prova .pa-wrap{padding-top:18px}
     add(g,el("h2","Gabarito comentado"));
     for (const [i,q] of rows.entries()) {
       const card=el("article");
-      add(card,el("h3","Questão "+(i+1)+" · "+names[q.type]),el("p",q.prompt,"pa-sim-feedback"));
-      add(card,el("p","Sua resposta: "+(answered(q)?readable(q):"Em branco."),"pa-sim-feedback"));
-      if (model(q)) {
+      const hasAnswer=answered(q), essay=model(q), correct=!essay&&hasAnswer&&objectiveCorrect(q);
+      const [symbol, verdict, tone]=!hasAnswer?["–","Em branco","is-neutral"]:essay?["","Autoavaliação","is-neutral"]:correct?["✓","Acertou","is-right"]:["×","Errou","is-wrong"];
+      const heading=el("h3",null,"pa-sim-review-head"), badge=el("span",null,"pa-sim-verdict "+tone);
+      if (symbol) {
+        const icon=el("span",symbol); icon.setAttribute("aria-hidden","true"); add(badge,icon);
+      }
+      add(badge,document.createTextNode(verdict));
+      add(heading,badge,el("span","Questão "+(i+1)+" · "+names[q.type]));
+      add(card,heading,el("p",q.prompt,"pa-sim-feedback"));
+      add(card,el("p","Sua resposta: "+(hasAnswer?readable(q):"Em branco."),"pa-sim-feedback"));
+      if (essay) {
         add(card,el("p","Espelho: "+q.modelAnswer,"pa-sim-feedback"));
         if (Array.isArray(q.criteria) && q.criteria.some(x=>typeof x==="string" && x.trim())) {
           const ul=el("ul"); for (const crit of q.criteria) if (typeof crit==="string") add(ul,el("li",crit));
@@ -518,8 +532,8 @@ body.pa-em-prova .pa-wrap{padding-top:18px}
           add(label,grade); add(card,label);
         } else add(card,el("p","Nota da resposta em branco: 0/10."));
       } else {
-        const correct=objectiveCorrect(q), right=q.type==="fill_blank"?(q.displayAnswer||q.acceptedAnswers[0]):q.options[q.answer];
-        add(card,el("p",!answered(q)?"Em branco · Gabarito: "+right:(correct?"Correta · Gabarito: ":"Incorreta · Gabarito: ")+right,"pa-sim-feedback"));
+        const right=q.type==="fill_blank"?(q.displayAnswer||q.acceptedAnswers[0]):q.options[q.answer];
+        add(card,el("p","Gabarito: "+right,"pa-sim-feedback"));
         if (q.explanation) add(card,el("p",q.explanation,"pa-sim-feedback"));
       }
       const source=official.get(q.sourceId);
