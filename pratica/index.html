@@ -24,6 +24,55 @@
 .pa-note{font-size:14px;color:#625c55;line-height:1.6}.pa-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border:1px solid #e0d7ca;border-radius:7px;background:#f7f3ed;color:#5d554c;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}.pa-item>.pa-badge{align-self:center}.pa-content-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pa-short textarea,.pa-text-input{width:100%;box-sizing:border-box;border:1px solid #d8d1c7;border-radius:14px;padding:14px 15px;font:inherit;line-height:1.55;background:#fffdf9}.pa-short textarea{resize:vertical}.pa-text-input:focus,.pa-short textarea:focus{outline:none;border-color:#6f6256;box-shadow:0 0 0 3px rgba(111,98,86,.10)}.pa-model-answer{margin:14px 0;padding:14px 16px;border-left:4px solid #6f4e37;background:#fff}.pa-error-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid #eee8df}.pa-error-card:last-child{border-bottom:0}.pa-error-card strong{display:block;line-height:1.4}.pa-error-card small{display:block;color:#6b655e;margin-top:5px}.pa-data-tools{display:flex;gap:10px;flex-wrap:wrap}.pa-summary{scroll-margin-top:90px}.pa-session-host{scroll-margin-top:90px;margin:18px 0 28px}.pa-session-host[hidden]{display:none!important}
 @media(max-width:850px){.pa-grid{grid-template-columns:repeat(2,1fr)}.pa-filtros,.pa-filtros-curtos{grid-template-columns:1fr 1fr}.pa-grid-metodos{grid-template-columns:repeat(2,1fr)}.pa-hero h1{font-size:34px}}
 @media(max-width:560px){.pa-wrap{padding:24px 16px 60px}.pa-hero{padding:26px 20px}.pa-grid,.pa-filtros,.pa-filtros-curtos,.pa-grid-metodos{grid-template-columns:1fr}.pa-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.pa-tab{white-space:nowrap}.pa-item,.pa-error-card{flex-direction:column;align-items:stretch}.pa-item>.pa-badge{align-self:flex-start}.pa-question{padding:20px 16px}}
+
+/* Visual hierarchy and responsive controls, scoped to Prática Ativa. */
+.pa-wrap{--pa-ink:#2d241d;--pa-border:#ded2c4;--pa-action:#422f23;--pa-action-hover:#2f2118}
+.pa-hero{position:relative;background:radial-gradient(ellipse at top right,#eee1cf 0%,transparent 62%),linear-gradient(125deg,#fffdf8,#f7f0e5);padding:clamp(24px,5vw,56px);border-color:var(--pa-border);overflow-wrap:anywhere}
+.pa-hero .categoria{color:#70513c;font-size:.76rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.pa-hero h1{color:var(--pa-ink);font-size:clamp(2.25rem,5.6vw,3.5rem);margin-block:8px 14px}
+.pa-hero .pa-intro{max-width:35em;font-size:clamp(1rem,2.6vw,1.125rem);line-height:1.55}
+.pa-hero .pa-local{font-size:.83rem;line-height:1.5;margin-top:14px}
+.pa-hero .pa-actions{margin-top:20px}
+.pa-primary,.pa-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
+.pa-primary{background:var(--pa-action);color:#fff}
+.pa-primary:not(:disabled):hover{background:var(--pa-action-hover);color:#fff}
+.pa-secondary{background:#f4ece0;color:#36291e;border:1px solid var(--pa-border)}
+.pa-secondary:hover{background:#eadcca;color:#302319}
+.pa-wrap :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #80522f;outline-offset:3px}
+.pa-wrap [hidden]{display:none!important}
+.pa-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:7px;padding:7px;margin:20px 0;background:#f5efe6;border:1px solid var(--pa-border);border-radius:16px;scroll-margin-top:90px}
+.pa-tab{min-width:0;min-height:44px;padding:7px 8px;border-radius:10px;border-color:transparent;font:inherit;font-size:.86rem;font-weight:650;line-height:1.25;color:var(--pa-ink);white-space:normal;overflow-wrap:anywhere}
+.pa-tab:not(.ativo):hover{border-color:#ad9680;background:#fff8ec}
+.pa-tab.ativo{background:var(--pa-action);color:#fff;border-color:var(--pa-action)}
+.pa-painel h2,.pa-question h2{overflow-wrap:anywhere}
+.pa-box,.pa-card,.pa-question{border-color:var(--pa-border)}
+.pa-box{padding:clamp(16px,3.4vw,26px)}
+.pa-box h2{margin-bottom:8px}
+.pa-note{margin-block:0 16px}
+.pa-painel>.pa-box:first-child{margin-top:0}
+.pa-filtros label{min-width:0;display:block;font-weight:650;font-size:.875rem}
+.pa-filtros select,.pa-filtros input,.pa-search input{display:block;min-width:0;width:100%;max-width:100%;min-height:44px}
+.pa-search{margin-block:18px 8px;max-width:34rem}
+.pa-search label{display:block;color:var(--pa-ink);font-size:.875rem;font-weight:700;margin-bottom:5px}
+.pa-search input{padding-block:9px}
+.pa-results{min-height:1.45em;margin:4px 0 12px}
+#lista-conteudos .pa-item{align-items:center;gap:14px;padding:16px 0}
+#lista-conteudos .pa-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+.pa-content-actions{flex:0 0 auto}
+.pa-option{min-height:46px;overflow-wrap:anywhere}
+#tabela-dominio{overflow-x:auto}
+.pa-table th,.pa-table td{overflow-wrap:anywhere}
+@media(min-width:1060px){.pa-tabs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:650px){
+  .pa-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #painel-hoje .pa-grid,#painel-desempenho .pa-grid,.pa-grid-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pa-card{padding:12px}
+  #lista-conteudos .pa-item{flex-direction:column;align-items:stretch}
+  #lista-conteudos .pa-content-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  #lista-conteudos .pa-content-actions .pa-badge{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:390px){.pa-hero .pa-actions>a,.pa-box .pa-actions>.pa-primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.pa-wrap *{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -32,23 +81,28 @@
 <section class="pa-hero">
 <p class="categoria">Sistema pessoal de aprendizagem</p>
 <h1>Prática Ativa</h1>
-<p>Revisão inteligente vinculada aos conteúdos estudados e publicados no site. O histórico fica salvo localmente no seu navegador.</p>
+<p class="pa-intro">Pratique com questões dos assuntos estudados no site. Escolha o que quer treinar ou confira os materiais por tema.</p>
+<div class="pa-actions">
+<a class="pa-primary" href="#treinar" data-pa-shortcut="treinar">Treinar por tema</a>
+<a class="pa-secondary" href="#conteudos" data-pa-shortcut="conteudos">Explorar conteúdos</a>
+</div>
+<p class="pa-local">Seu progresso fica salvo neste navegador.</p>
 </section>
 
 <nav class="pa-tabs" role="tablist" aria-label="Áreas da prática ativa">
-<button type="button" class="pa-tab ativo" data-tab="hoje">Hoje</button>
-<button type="button" class="pa-tab" data-tab="treinar">Treinar</button>
-<button type="button" class="pa-tab" data-tab="misto">Misto</button>
-<button type="button" class="pa-tab" data-tab="lei">Lei Seca</button>
-<button type="button" class="pa-tab" data-tab="conteudos">Conteúdos</button>
-<button type="button" class="pa-tab" data-tab="erros">Caderno de Erros</button>
-<button type="button" class="pa-tab" data-tab="provas">Provas & Concursos</button>
-<button type="button" class="pa-tab" data-tab="desempenho">Desempenho</button>
+<button type="button" class="pa-tab ativo" data-tab="hoje" id="aba-hoje">Hoje</button>
+<button type="button" class="pa-tab" data-tab="treinar" id="aba-treinar">Treinar</button>
+<button type="button" class="pa-tab" data-tab="misto" id="aba-misto">Misto</button>
+<button type="button" class="pa-tab" data-tab="lei" id="aba-lei">Lei Seca</button>
+<button type="button" class="pa-tab" data-tab="conteudos" id="aba-conteudos">Conteúdos</button>
+<button type="button" class="pa-tab" data-tab="erros" id="aba-erros">Caderno de Erros</button>
+<button type="button" class="pa-tab" data-tab="provas" id="aba-provas">Provas & Concursos</button>
+<button type="button" class="pa-tab" data-tab="desempenho" id="aba-desempenho">Desempenho</button>
 </nav>
 
 <div id="sessao" class="pa-session-host" hidden></div>
 
-<section id="painel-hoje" class="pa-painel ativo" role="tabpanel">
+<section id="painel-hoje" class="pa-painel ativo" role="tabpanel" aria-labelledby="aba-hoje">
 <div class="pa-grid">
 <div class="pa-card"><strong id="kpi-hoje">0</strong><span>questões disponíveis hoje</span></div>
 <div class="pa-card"><strong id="kpi-nos">0</strong><span>assuntos ativos</span></div>
@@ -58,20 +112,21 @@
 <div class="pa-box"><h2>Revisão de hoje</h2><p class="pa-note">A sessão prioriza erros anteriores e alterna questões do mesmo assunto para evitar simples memorização do enunciado.</p><div id="lista-hoje" class="pa-lista"></div><div class="pa-actions"><button id="btn-revisao" class="pa-primary">Começar revisão</button></div></div>
 </section>
 
-<section id="painel-treinar" class="pa-painel" role="tabpanel">
+<section id="painel-treinar" class="pa-painel" role="tabpanel" aria-labelledby="aba-treinar">
 <div class="pa-box"><h2>Treino direcionado</h2>
+<p class="pa-note">Filtre por disciplina ou tema. Deixe “Todas” e “Todos” para ver o banco inteiro.</p>
 <div class="pa-filtros">
 <label>Disciplina<select id="f-disciplina"><option value="">Todas</option></select></label>
 <label>Tema<select id="f-tema"><option value="">Todos</option></select></label>
 <label>Origem<select id="f-origem"><option value="">Todas</option><option value="autoral">Autoral</option><option value="oab">OAB</option><option value="concurso">Concurso</option></select></label>
 <label>Quantidade<input id="f-qtd" type="number" min="1" max="30" value="10"></label>
 </div>
-<p id="treino-disponibilidade" class="pa-note" style="margin:14px 0 0"></p><div class="pa-actions"><button id="btn-treino" class="pa-primary">Iniciar treino</button></div>
+<p id="treino-disponibilidade" class="pa-note" role="status" style="margin:14px 0 0"></p><div class="pa-actions"><button id="btn-treino" class="pa-primary">Iniciar treino</button></div>
 </div>
 </section>
 
 
-<section id="painel-misto" class="pa-painel" role="tabpanel">
+<section id="painel-misto" class="pa-painel" role="tabpanel" aria-labelledby="aba-misto">
 <div class="pa-box">
 <h2>Treino misto</h2>
 <p class="pa-note">Você escolhe apenas a quantidade. O sistema mistura automaticamente disciplinas, temas, formatos e níveis de dificuldade entre os conteúdos já publicados no site.</p>
@@ -83,7 +138,7 @@
 </div>
 </section>
 
-<section id="painel-lei" class="pa-painel" role="tabpanel">
+<section id="painel-lei" class="pa-painel" role="tabpanel" aria-labelledby="aba-lei">
 <div class="pa-box">
 <h2>Lei Seca</h2>
 <p class="pa-note">Prática ativa da letra da lei vinculada aos assuntos já trabalhados no site. O módulo alterna memorização literal e compreensão jurídica.</p>
@@ -108,15 +163,18 @@
 </div>
 </section>
 
-<section id="painel-conteudos" class="pa-painel" role="tabpanel">
-<div class="pa-box"><h2>Conteúdos vinculados</h2><p class="pa-note">Somente conteúdos marcados como estudados ou publicados alimentam a revisão pessoal.</p><div id="lista-conteudos" class="pa-lista"></div></div>
+<section id="painel-conteudos" class="pa-painel" role="tabpanel" aria-labelledby="aba-conteudos">
+<div class="pa-box"><h2>Conteúdos por tema</h2>
+<p class="pa-note">Escolha um conteúdo para abrir o material de estudo ou praticar suas questões.</p>
+<div class="pa-search" hidden><label for="pa-busca">Buscar conteúdo ou tema</label><input class="pa-text-input" id="pa-busca" type="search" placeholder="Ex.: concurso de pessoas"><p class="pa-note pa-results" id="pa-busca-resultado" role="status"></p></div>
+<div id="lista-conteudos" class="pa-lista"></div></div>
 </section>
 
-<section id="painel-erros" class="pa-painel" role="tabpanel">
+<section id="painel-erros" class="pa-painel" role="tabpanel" aria-labelledby="aba-erros">
 <div class="pa-box"><h2>Caderno de Erros</h2><div id="lista-erros"></div></div>
 </section>
 
-<section id="painel-provas" class="pa-painel" role="tabpanel">
+<section id="painel-provas" class="pa-painel" role="tabpanel" aria-labelledby="aba-provas">
 <div class="pa-box"><h2>Provas & Concursos</h2><p>Área preparada para provas reais da OAB, Magistratura, Ministério Público, Defensoria e demais carreiras jurídicas.</p>
 <div class="pa-empty"><strong>Banco oficial em preparação.</strong><br>Questões reais só serão incluídas com procedência identificada — órgão, banca, ano, número, gabarito oficial, situação e fonte. A estrutura já está pronta para recebê-las sem misturar questões autorais com questões de prova.</div>
 <h3 style="margin-top:22px">Modos previstos</h3><div class="pa-lista">
@@ -126,7 +184,7 @@
 </div></div>
 </section>
 
-<section id="painel-desempenho" class="pa-painel" role="tabpanel">
+<section id="painel-desempenho" class="pa-painel" role="tabpanel" aria-labelledby="aba-desempenho">
 <div class="pa-grid">
 <div class="pa-card"><strong id="d-tentativas">0</strong><span>tentativas</span></div>
 <div class="pa-card"><strong id="d-acertos">0</strong><span>acertos</span></div>
@@ -140,6 +198,44 @@
 <script src="/pratica/data.js"></script>
 <script src="/pratica/lei-seca.js"></script>
 <script src="/pratica/app.js"></script>
+<script>
+(() => {
+  const tabs = document.querySelector(".pa-tabs");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-pa-shortcut]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById("aba-" + link.dataset.paShortcut);
+      if (!target) return;
+      event.preventDefault();
+      if (target.getAttribute("aria-selected") !== "true") target.click();
+      target.focus({preventScroll:true});
+      requestAnimationFrame(() => tabs.scrollIntoView({
+        block:"start", behavior:reducedMotion.matches ? "auto" : "smooth"
+      }));
+    });
+  });
+
+  const search = document.getElementById("pa-busca");
+  const status = document.getElementById("pa-busca-resultado");
+  const entries = [...document.querySelectorAll("#lista-conteudos > .pa-item")];
+  if (!entries.length) return;
+  const normalize = text => text.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const index = entries.map(row => ({row, label:normalize(row.firstElementChild.textContent)}));
+  search.closest(".pa-search").hidden = false;
+  search.addEventListener("input", () => {
+    const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    index.forEach(({row, label}) => {
+      row.hidden = !terms.every(term => label.includes(term));
+      if (!row.hidden) shown++;
+    });
+    status.textContent = !terms.length ? "" : shown === 0
+      ? "Nenhum conteúdo encontrado. Tente outro termo."
+      : shown === 1 ? "1 conteúdo encontrado." : shown + " conteúdos encontrados.";
+  });
+})();
+</script>
 <script>
 fetch("/header.html").then(r=>r.text()).then(data=>{document.getElementById("header-container").innerHTML=data;iniciarMenu();});
 </script>
