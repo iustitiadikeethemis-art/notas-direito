@@ -138,6 +138,30 @@ window.PA_DATA = {
       "disciplina": "Direito Constitucional",
       "tema": "Forma e sistema de governo",
       "titulo": "República, monarquia, presidencialismo e parlamentarismo"
+    },
+    {
+      "id": "CONST-ORGAN-ESTADO",
+      "disciplina": "Direito Constitucional",
+      "tema": "Organização do Estado e competências",
+      "titulo": "Organização do Estado e competências"
+    },
+    {
+      "id": "PEN-SANCOES",
+      "disciplina": "Direito Penal",
+      "tema": "Sanções penais e dosimetria",
+      "titulo": "Sanções penais e dosimetria"
+    },
+    {
+      "id": "CIV-NEGOCIO",
+      "disciplina": "Direito Civil",
+      "tema": "Fatos e negócios jurídicos",
+      "titulo": "Fatos e negócios jurídicos"
+    },
+    {
+      "id": "IED-LACUNAS",
+      "disciplina": "Introdução ao Estudo do Direito",
+      "tema": "Interpretação, integração e aplicação",
+      "titulo": "Interpretação, integração e aplicação"
     }
   ],
   "contents": [
@@ -259,6 +283,42 @@ window.PA_DATA = {
       "status": "published",
       "nodes": [
         "CONST-FORMA-SISTEMA"
+      ]
+    },
+    {
+      "id": "REV-ORGAN-ESTADO",
+      "titulo": "Organização do Estado: autonomia e competências",
+      "url": "https://legis.senado.leg.br/norma/579494/publicacao/16434817",
+      "status": "published",
+      "nodes": [
+        "CONST-ORGAN-ESTADO"
+      ]
+    },
+    {
+      "id": "REV-SANCOES",
+      "titulo": "Sanções penais: regimes, substituição e dosimetria",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+      "status": "published",
+      "nodes": [
+        "PEN-SANCOES"
+      ]
+    },
+    {
+      "id": "REV-NEGOCIO",
+      "titulo": "Negócios jurídicos: forma, efeitos e invalidade",
+      "url": "https://planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      "status": "published",
+      "nodes": [
+        "CIV-NEGOCIO"
+      ]
+    },
+    {
+      "id": "REV-LACUNAS",
+      "titulo": "Interpretação e integração do Direito",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+      "status": "published",
+      "nodes": [
+        "IED-LACUNAS"
       ]
     }
   ],
@@ -1832,6 +1892,507 @@ window.PA_DATA = {
       "answer": 3,
       "explanation": "A Coroa hereditária indica monarquia, a forma de governo. A dependência política do gabinete em relação ao Parlamento indica parlamentarismo, o sistema de governo.",
       "contentId": "REV-FORMA-SISTEMA"
+    },
+    {
+      "id": "Q-SIM-CONS-01",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 1,
+      "prompt": "Qual alternativa descreve corretamente a posição dos municípios na Federação brasileira?",
+      "options": [
+        "São órgãos desconcentrados dos estados.",
+        "São entes autônomos, nos termos da Constituição.",
+        "Têm soberania internacional própria.",
+        "São equiparados a territórios federais."
+      ],
+      "answer": 1,
+      "explanation": "Municípios são entes autônomos. Autonomia constitucional não se confunde com soberania, atribuída à República Federativa do Brasil.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, arts. 1º e 18",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-02",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 2,
+      "prompt": "Um município pretende organizar e prestar o transporte coletivo urbano, sem abranger os municípios vizinhos. Qual fundamento melhor explica essa atribuição?",
+      "options": [
+        "Competência municipal para serviços públicos de interesse local.",
+        "Competência concorrente do município no art. 24 da Constituição.",
+        "Delegação obrigatória por lei complementar da União.",
+        "Competência residual dos estados."
+      ],
+      "answer": 0,
+      "explanation": "A Constituição confere aos municípios a organização e prestação de serviços públicos de interesse local, incluindo o transporte coletivo, de caráter essencial.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, art. 30, V",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-03",
+      "type": "assertion_reason",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 3,
+      "prompt": "Avalie as asserções sobre competência legislativa. I. Sem lei federal sobre normas gerais, os estados podem exercer competência legislativa plena nas matérias concorrentes, para atender às suas peculiaridades. PORQUE II. A lei federal superveniente sobre normas gerais revoga integralmente toda a legislação estadual sobre a matéria.",
+      "options": [
+        "I e II são verdadeiras, e II justifica I.",
+        "I e II são verdadeiras, mas II não justifica I.",
+        "I é verdadeira, e II é falsa.",
+        "I e II são falsas."
+      ],
+      "answer": 2,
+      "explanation": "I está correta. II está errada: a norma geral federal superveniente suspende a eficácia da lei estadual apenas no ponto de incompatibilidade.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, art. 24, §§ 3º e 4º",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-04",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 3,
+      "prompt": "O Congresso pretende autorizar os estados a legislar sobre questões específicas de uma matéria de competência privativa legislativa da União. Qual é o instrumento constitucionalmente previsto para conceder essa autorização?",
+      "options": [
+        "Lei ordinária federal.",
+        "Convênio entre os chefes dos Executivos.",
+        "Resolução do Senado Federal.",
+        "Lei complementar federal."
+      ],
+      "answer": 3,
+      "explanation": "A autorização a estados para tratar de questões específicas das matérias do art. 22 deve ser feita por lei complementar. A questão não se confunde com a competência concorrente.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, art. 22, parágrafo único",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-05",
+      "type": "true_false",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 2,
+      "prompt": "A proteção do meio ambiente é uma atribuição administrativa exclusiva da União.",
+      "options": [
+        "Verdadeiro",
+        "Falso"
+      ],
+      "answer": 1,
+      "explanation": "A competência para proteger o meio ambiente e combater a poluição é comum aos entes federativos. Isso não elimina a repartição das competências legislativas.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, art. 23, VI",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-06",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 4,
+      "prompt": "Um estado legisla plenamente sobre tema concorrente porque não havia norma geral federal. Mais tarde, a União edita norma geral incompatível com apenas um dispositivo estadual. Explique o que ocorre com o dispositivo conflitante e com o restante da lei estadual.",
+      "modelAnswer": "A atuação estadual inicial era admitida na falta de norma geral federal. A superveniência da norma geral suspende a eficácia do dispositivo estadual incompatível, sem revogá-lo automaticamente. As disposições compatíveis não perdem a eficácia só pela edição da norma federal.",
+      "criteria": [
+        "Reconhece a competência estadual plena inicial",
+        "Distingue suspensão de eficácia de revogação",
+        "Limita o efeito ao conflito"
+      ],
+      "explanation": "O ponto central é a extensão da suspensão: somente naquilo em que houver contrariedade.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, art. 24, §§ 3º e 4º",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-CONS-07",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CONST-ORGAN-ESTADO",
+      "difficulty": 2,
+      "prompt": "Qual par separa corretamente competência administrativa comum e competência legislativa concorrente?",
+      "options": [
+        "Comum: elaborar direito penal; concorrente: emitir moeda.",
+        "Comum: proteger documentos e bens de valor histórico; concorrente: legislar sobre proteção ao patrimônio histórico e cultural.",
+        "Comum: legislar sobre trânsito; concorrente: executar apenas serviços públicos municipais.",
+        "Comum: declarar guerra; concorrente: organizar transporte coletivo local."
+      ],
+      "answer": 1,
+      "explanation": "O tema do patrimônio cultural aparece em duas dimensões: proteção administrativa no art. 23 e produção legislativa no art. 24, com titulares e critérios próprios.",
+      "contentId": "REV-ORGAN-ESTADO",
+      "lawRef": "CF, arts. 23, III, e 24, VII",
+      "sourceId": "CF88"
+    },
+    {
+      "id": "Q-SIM-PEN-01",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 1,
+      "prompt": "Quais são as três categorias gerais de penas do Código Penal?",
+      "options": [
+        "Reclusão, detenção e prisão simples.",
+        "Pena-base, pena provisória e pena definitiva.",
+        "Privativas de liberdade, restritivas de direitos e multa.",
+        "Advertência, medida de segurança e multa."
+      ],
+      "answer": 2,
+      "explanation": "O art. 32 reúne três categorias. Reclusão e detenção são modalidades de pena privativa de liberdade, não categorias ao lado de multa no mesmo nível.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, art. 32",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-02",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 2,
+      "prompt": "Uma pessoa não reincidente foi condenada a cinco anos de reclusão; todas as circunstâncias judiciais são favoráveis. Qual regime inicial é cabível pelo critério legal de quantidade da pena, dados os elementos do caso?",
+      "options": [
+        "Aberto.",
+        "Semiaberto.",
+        "Fechado obrigatório.",
+        "O juiz não pode definir o regime na sentença."
+      ],
+      "answer": 1,
+      "explanation": "Para quem não é reincidente, pena superior a quatro e não superior a oito anos admite início no semiaberto; a determinação observa também as circunstâncias judiciais. Elas foram dadas como favoráveis.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, art. 33, §§ 2º e 3º",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-03",
+      "type": "assertion_reason",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 3,
+      "prompt": "Considere a substituição de pena em condenação por crime culposo. I. A pena acima de quatro anos não impede, por si só, a substituição em caso de crime culposo. PORQUE II. As penas restritivas de direitos são autônomas e podem substituir as penas privativas de liberdade.",
+      "options": [
+        "I e II são verdadeiras, e II justifica I.",
+        "I e II são verdadeiras, mas II não justifica I.",
+        "I é verdadeira, e II é falsa.",
+        "I e II são falsas."
+      ],
+      "answer": 1,
+      "explanation": "As duas afirmações são verdadeiras. A autonomia da espécie de pena não explica a exceção relativa à quantidade da pena em crimes culposos: ela decorre da regra específica do inciso I do art. 44. Os demais requisitos continuam aplicáveis.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, art. 44, I a III",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-04",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 2,
+      "prompt": "No método trifásico de aplicação da pena, qual sequência está correta?",
+      "options": [
+        "Causas de aumento e diminuição; pena-base; agravantes e atenuantes.",
+        "Pena-base; causas de aumento e diminuição; agravantes e atenuantes.",
+        "Agravantes e atenuantes; pena-base; causas de aumento e diminuição.",
+        "Pena-base; agravantes e atenuantes; causas de aumento e diminuição."
+      ],
+      "answer": 3,
+      "explanation": "Primeiro avaliam-se as circunstâncias judiciais para fixar a pena-base; depois, agravantes e atenuantes; por fim, causas de aumento e de diminuição.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, arts. 59 e 68",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-05",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 3,
+      "prompt": "Quando a substituição da pena é cabível, a condenação é de exatamente um ano e os demais requisitos já foram atendidos, como o Código Penal disciplina a quantidade de sanções substitutivas?",
+      "options": [
+        "Exige duas restritivas de direitos.",
+        "Admite multa ou uma pena restritiva de direitos.",
+        "Exige cumulativamente multa e duas restritivas.",
+        "Só admite multa, nunca pena restritiva."
+      ],
+      "answer": 1,
+      "explanation": "O art. 44, § 2º, inclui exatamente um ano na primeira faixa. Quando a pena supera um ano, a substituição pode ser feita por uma restritiva e multa ou por duas restritivas.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, art. 44, § 2º",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-06",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 4,
+      "prompt": "Diferencie o método trifásico de dosimetria da escolha do regime inicial. Indique o conteúdo das três fases e cite dois elementos que podem influenciar o regime.",
+      "modelAnswer": "A dosimetria calcula a pena: pena-base à luz das circunstâncias judiciais, agravantes e atenuantes na segunda fase e causas de aumento e diminuição na terceira. O regime inicial é forma de início do cumprimento e considera, entre outros elementos pertinentes, a quantidade da pena, a reincidência e as circunstâncias judiciais.",
+      "criteria": [
+        "Descreve as três fases na ordem correta",
+        "Distingue cálculo e regime inicial",
+        "Menciona ao menos dois elementos pertinentes"
+      ],
+      "explanation": "A pena definitiva e o regime inicial são decisões relacionadas, porém não são etapas intercambiáveis.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, arts. 33, 59 e 68",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-PEN-07",
+      "type": "true_false",
+      "origin": "autoral",
+      "primaryNode": "PEN-SANCOES",
+      "difficulty": 2,
+      "prompt": "Um condenado pode sofrer conversão de pena restritiva de direitos em privativa de liberdade diante de descumprimento injustificado da restrição imposta.",
+      "options": [
+        "Verdadeiro",
+        "Falso"
+      ],
+      "answer": 0,
+      "explanation": "O Código Penal prevê conversão por descumprimento injustificado, com dedução do tempo cumprido e observância do saldo mínimo legal.",
+      "contentId": "REV-SANCOES",
+      "lawRef": "CP, art. 44, § 4º",
+      "sourceId": "CP"
+    },
+    {
+      "id": "Q-SIM-CIV-01",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 1,
+      "prompt": "Quais elementos o Código Civil exige para a validade do negócio jurídico, em sua regra geral?",
+      "options": [
+        "Agente capaz; objeto lícito, possível, determinado ou determinável; e forma prescrita ou não proibida em lei.",
+        "Agente maior de 21 anos; objeto determinado; registro em cartório.",
+        "Agente capaz; objeto necessariamente corpóreo; instrumento público em todos os casos.",
+        "Agente capaz; objeto apenas determinável; testemunhas e reconhecimento de firma."
+      ],
+      "answer": 0,
+      "explanation": "A validade é aferida pelo agente, pelo objeto e pela forma. A lei não exige que todos os negócios sejam escritos ou levados a registro.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, art. 104"
+    },
+    {
+      "id": "Q-SIM-CIV-02",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 2,
+      "prompt": "Duas pessoas plenamente capazes concordam verbalmente sobre a venda de uma bicicleta usada por preço definido. Não há regra especial de forma. Qual afirmação é correta sobre a forma?",
+      "options": [
+        "O acordo é nulo porque todo contrato de compra e venda exige instrumento escrito.",
+        "A manifestação verbal não é inválida apenas por faltar instrumento escrito.",
+        "A manifestação é válida somente após homologação judicial.",
+        "A existência de acordo verbal torna o negócio sempre ineficaz entre as partes."
+      ],
+      "answer": 1,
+      "explanation": "Vigora a liberdade de forma, salvo exigência legal expressa. A validade da manifestação oral não elimina possíveis dificuldades de prova.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, art. 107"
+    },
+    {
+      "id": "Q-SIM-CIV-03",
+      "type": "assertion_reason",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 3,
+      "prompt": "Avalie as asserções sobre condições negociais. I. Enquanto não ocorre a condição suspensiva, ainda não se adquire o direito a que o negócio visa. PORQUE II. A condição suspensiva subordina o início dos efeitos pretendidos à ocorrência de evento futuro e incerto.",
+      "options": [
+        "I e II são verdadeiras, e II justifica I.",
+        "I e II são verdadeiras, mas II não justifica I.",
+        "I é verdadeira, e II é falsa.",
+        "I e II são falsas."
+      ],
+      "answer": 0,
+      "explanation": "A segunda proposição explica a primeira. Já na condição resolutiva, o negócio pode produzir efeitos desde a conclusão até a ocorrência do evento.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, arts. 121, 125 e 127"
+    },
+    {
+      "id": "Q-SIM-CIV-04",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 3,
+      "prompt": "O vendedor omite intencionalmente fato relevante sem o qual o comprador, comprovadamente, não teria contratado. Pressupondo presentes os demais requisitos legais, a situação aponta para:",
+      "options": [
+        "Simulação, com nulidade automática do negócio aparente.",
+        "Erro irrelevante, pois o silêncio nunca é doloso.",
+        "Dolo por omissão determinante, com possibilidade de anulação.",
+        "Condição resolutiva tácita, sem vício de consentimento."
+      ],
+      "answer": 2,
+      "explanation": "Em negócio bilateral, a omissão intencional de fato ignorado pela outra parte pode constituir dolo quando decisiva para a celebração. É hipótese de anulabilidade, não de nulidade por simulação.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, arts. 145, 147 e 171, II"
+    },
+    {
+      "id": "Q-SIM-CIV-05",
+      "type": "true_false",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 2,
+      "prompt": "Toda invalidade de uma cláusula acessória implica necessariamente a invalidade integral do negócio principal.",
+      "options": [
+        "Verdadeiro",
+        "Falso"
+      ],
+      "answer": 1,
+      "explanation": "A invalidade parcial não prejudica a parte válida separável, observada a intenção das partes. A invalidade da obrigação acessória não induz, por si só, a da principal.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, art. 184"
+    },
+    {
+      "id": "Q-SIM-CIV-06",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 4,
+      "prompt": "Compare as consequências de um negócio com objeto ilícito e de um negócio celebrado sob dolo determinante, incluindo a possibilidade de confirmação.",
+      "modelAnswer": "O objeto ilícito acarreta nulidade. O negócio nulo não pode ser confirmado nem convalesce pelo decurso do tempo. Dolo determinante acarreta anulabilidade; em regra, o negócio anulável pode ser confirmado, resguardados os direitos de terceiros.",
+      "criteria": [
+        "Classifica a ilicitude como nulidade",
+        "Classifica o dolo determinante como anulabilidade",
+        "Distingue a possibilidade de confirmação e protege terceiros"
+      ],
+      "explanation": "A classificação decorre da causa de invalidade. Não trate nulidade e anulabilidade como nomes para o mesmo efeito.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, arts. 166, II, 169, 171, II, e 172"
+    },
+    {
+      "id": "Q-SIM-CIV-07",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "CIV-NEGOCIO",
+      "difficulty": 3,
+      "prompt": "No caso de dolo, de quando o Código Civil conta o prazo decadencial de quatro anos para pleitear a anulação do negócio?",
+      "options": [
+        "Da descoberta do dolo, em qualquer caso.",
+        "Da entrega do objeto contratado.",
+        "Da realização do negócio jurídico.",
+        "Da primeira cobrança feita após o negócio."
+      ],
+      "answer": 2,
+      "explanation": "Para erro, dolo, fraude contra credores, estado de perigo e lesão, a regra do art. 178, II, aponta a data da realização do negócio. Não aplique o termo inicial próprio da coação.",
+      "contentId": "REV-NEGOCIO",
+      "lawRef": "CC, art. 178, II"
+    },
+    {
+      "id": "Q-SIM-IED-01",
+      "type": "multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 1,
+      "prompt": "Qual atividade ilustra melhor a função sistematizadora da dogmática jurídica?",
+      "options": [
+        "Reconstruir dados sobre a origem social de um conflito, sem examinar normas.",
+        "Organizar regras gerais, exceções e conexões entre institutos para apresentar o conjunto de forma coerente.",
+        "Escolher o resultado antes de verificar o Direito aplicável.",
+        "Registrar decisões sem identificar suas razões."
+      ],
+      "answer": 1,
+      "explanation": "A sistematização explicita relações entre normas e institutos. Não se reduz a listar textos nem depende de adotar um resultado antes da análise.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-SIM-IED-02",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 2,
+      "prompt": "Em um estudo, a autora primeiro pergunta pela legitimidade social de uma regra e, depois, toma a legislação vigente como ponto de partida para construir uma resposta a um caso. Que mudança de enfoque aparece?",
+      "options": [
+        "Da dogmática para a análise linguística.",
+        "Da dogmática para a zetética.",
+        "De um enfoque zetético para um enfoque dogmático.",
+        "Da função interpretativa para a função exclusivamente histórica."
+      ],
+      "answer": 2,
+      "explanation": "Investigar criticamente os fundamentos caracteriza um enfoque zetético. Trabalhar a partir das normas vigentes para fundamentar uma solução caracteriza o enfoque dogmático.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-SIM-IED-03",
+      "type": "assertion_reason",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 3,
+      "prompt": "Avalie as afirmações sobre o trabalho dogmático. I. A função interpretativa só existe quando se está suprindo uma lacuna no ordenamento. PORQUE II. Interpretar envolve esclarecer o sentido e o alcance de um texto jurídico.",
+      "options": [
+        "I e II são verdadeiras, e II justifica I.",
+        "I e II são verdadeiras, mas II não justifica I.",
+        "I é verdadeira, e II é falsa.",
+        "I é falsa, e II é verdadeira."
+      ],
+      "answer": 3,
+      "explanation": "I é falsa porque a interpretação opera sobre normas existentes, independentemente de se constatar lacuna. II descreve corretamente a função interpretativa; suprir uma lacuna é questão de integração.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-SIM-IED-04",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "IED-DOGMATICA",
+      "difficulty": 4,
+      "prompt": "Uma regra apresenta uma expressão ambígua e há um dispositivo geral e outro especial potencialmente aplicáveis. Explique, com referência ao caso, como as funções sistematizadora, interpretativa e prático-decisória poderiam atuar.",
+      "modelAnswer": "A função sistematizadora relaciona as regras geral e especial e delimita seus âmbitos. A interpretativa esclarece o sentido e alcance da expressão ambígua no contexto. A prático-decisória usa essas conclusões para justificar, diante dos fatos, a solução adotada.",
+      "criteria": [
+        "Relaciona as duas regras sem apenas enumerá-las",
+        "Esclarece o que deve ser interpretado",
+        "Vincula as premissas jurídicas à decisão do caso"
+      ],
+      "explanation": "Os nomes não bastam: mostre a operação concreta que cada função desempenha.",
+      "contentId": "REV-DOGMATICA"
+    },
+    {
+      "id": "Q-SIM-IED-05",
+      "type": "case_multiple_choice",
+      "origin": "autoral",
+      "primaryNode": "IED-LACUNAS",
+      "difficulty": 2,
+      "prompt": "Em uma questão de teoria geral, não há norma específica para um caso, mas existe regra para situação relevantemente semelhante. Qual operação de integração está sendo cogitada?",
+      "options": [
+        "Interpretação gramatical.",
+        "Analogia.",
+        "Revogação tácita.",
+        "Interpretação autêntica."
+      ],
+      "answer": 1,
+      "explanation": "Analogia usa uma semelhança juridicamente relevante para suprir lacuna; interpretar é esclarecer o sentido e o alcance de norma existente.",
+      "contentId": "REV-LACUNAS",
+      "lawRef": "LINDB, art. 4º"
+    },
+    {
+      "id": "Q-SIM-IED-06",
+      "type": "true_false",
+      "origin": "autoral",
+      "primaryNode": "IED-LACUNAS",
+      "difficulty": 2,
+      "prompt": "A LINDB orienta que, ao aplicar a lei, o juiz considere os fins sociais a que ela se dirige e as exigências do bem comum.",
+      "options": [
+        "Verdadeiro",
+        "Falso"
+      ],
+      "answer": 0,
+      "explanation": "A consideração da finalidade social e das exigências do bem comum é parte da orientação do art. 5º; não significa dispensar o exame da norma e dos fatos.",
+      "contentId": "REV-LACUNAS",
+      "lawRef": "LINDB, art. 5º"
+    },
+    {
+      "id": "Q-SIM-IED-07",
+      "type": "short_answer",
+      "origin": "autoral",
+      "primaryNode": "IED-LACUNAS",
+      "difficulty": 3,
+      "prompt": "Explique como separar interpretação e integração diante de um caso e cite três meios de integração previstos na LINDB para suprir omissão legal.",
+      "modelAnswer": "Primeiro verifica-se por interpretação se o caso já cabe no sentido e alcance das normas existentes. Se se constata omissão legal, a integração busca suprir a lacuna. A LINDB menciona analogia, costumes e princípios gerais de Direito.",
+      "criteria": [
+        "Explica o que a interpretação procura determinar",
+        "Vincula integração à constatação de omissão",
+        "Indica analogia, costumes e princípios gerais de Direito"
+      ],
+      "explanation": "A interpretação não deve ser confundida com a criação de um caminho para suprir uma lacuna já constatada.",
+      "contentId": "REV-LACUNAS",
+      "lawRef": "LINDB, art. 4º"
     }
   ]
 };
